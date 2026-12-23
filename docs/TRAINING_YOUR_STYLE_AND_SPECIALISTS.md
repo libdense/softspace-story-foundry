@@ -46,14 +46,28 @@ Every cartridge is also:
 
 ---
 
-## 3. Live `TRAIN_N2_GRPO_BATCH` Updates on `qwen4-35b-a3b`
+## 3. Custom From-Scratch GPU Neural Model (`RevAct-Sp(4)`) & Live `Qwen4` `N2` Training
 
-When you run the live `qwen4-35b-a3b` (`qwen4_swarm_cuda`) engine from [softspace-local-ai](https://github.com/libdense/softspace-local-ai):
+`softspace-story-foundry` trains **both** a standalone custom neural model and custom-adapted `Qwen4-35B-A3B` cartridges:
 
-1. Every `story_select_b4_scene` call emits a `rlvr_contrastive_pair` containing the canon-clean `chosen` draft and the worst `rejected` draft.
-2. Feed batches of `(chosen, rejected)` pairs into `TRAIN_N2_GRPO_BATCH` inside `qwen4_swarm_cuda` with:
-   - `N4 Full-H32` FP32 shadow master (`15 MiB` VRAM, eliminating FP16 ULP gradient underflow).
-   - Multi-token (`32-256` token) on-GPU analytical gradients.
-   - On-GPU `SC-049` two-pass Gram-Schmidt nullspace projection across mounted character slots.
-   - `23.3 ns` `O(changed)` incremental `.mlora.hwm1` sealing after each accepted step.
-3. Keep `author_voice_master.mlora.hwm1` mounted on every scene and hot-swap the active POV character cartridge (`< 0.5 ms`) between scenes without reloading base weights.
+1. **Custom From-Scratch 1.12M-Parameter GPU `RevAct-Sp(4)` Model (`bin/story_revact_neural_sm75_sm86`):**
+   - Trains from scratch directly on your full book or epic manuscript inside **`<= 24 MiB` VRAM** (`0 B` activation tape via exact invertible 4-layer `RevAct-Sp(4)` coupling, `128/128` `HWM1` tamper catch).
+   - Separates your authentic voice from AI-slop (`100%` on 16 unseen cantos in our 100-canto *Divine Comedy* demo in `2.51 s`) and learns multi-arc tonal register (e.g., *Inferno* vs. *Purgatorio* vs. *Paradiso*) without external embeddings.
+   - Scores candidate drafts on GPU in `< 1 ms` via MCP tool `story_score_neural_judge`.
+
+2. **Live `Qwen4-35B-A3B` Orthogonal `N2` `.mlora.hwm1` Training (`story_foundry/story_live_engines.py`):**
+   - Initializes fresh **`7.50 MiB` rank-12 Grassmannian-orthogonal** `HWM1/MLR1/DAAT` cartridges (`B = 0` exact base parity, bit-exact `IMP-3 MAC32` matching `hwm1_n2_mlora.cuh`) via `build_fresh_qwen4_mlora_cartridge()`.
+   - Connects directly to `qwen4_swarm_cuda --serve` via `Qwen4LiveSession` and runs live `TRAIN_N2_SEQ_GRPO` / `TRAIN_N2_GRPO_BATCH` contrastive updates (`+advantage` on authentic author prose, `-advantage` on AI-slop contrastives) with `N4 Full-H32` FP32 shadow masters (`15 MiB` VRAM) and `N5` rollback safety.
+   - Keep `author_voice_master.mlora.hwm1` mounted on every scene and hot-swap the active POV character cartridge (`< 0.5 ms`) between scenes without reloading base weights.
+
+### Running the Full 100-Canto *Divine Comedy* Demo
+
+```bash
+python3 -B -O examples/divine_comedy_demo/fetch_divine_comedy.py
+python3 -B -O examples/divine_comedy_demo/run_divine_comedy_demo.py \
+  --corpus examples/divine_comedy_demo/corpus/pg8800.txt \
+  --out-dir examples/divine_comedy_demo/vault \
+  --epochs 140 --lr 0.045 --batch 32
+```
+
+Add `--live-qwen4 --qwen4-bin <path> --qwen4-model-dir <path> --qwen4-pack-file <path>` to also execute live `Qwen4-35B-A3B` `7.50 MiB` mLoRA training and Before-vs-After `B=4` Dante scene generation.

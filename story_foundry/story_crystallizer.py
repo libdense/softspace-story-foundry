@@ -93,18 +93,20 @@ def parse_characters_md(text: str) -> list[dict[str, Any]]:
             }
         elif cur is not None and ln.startswith("- ") and ":" in ln:
             k, v = ln[2:].split(":", 1)
-            k = k.strip().lower()
+            k = k.strip().lower().replace(" ", "_")
             v = v.strip()
             if k == "id":
                 try:
                     cur["id"] = int(v)
                 except ValueError:
                     pass
-            elif k in ("first_chapter", "death_chapter", "forbidden_before_chapter"):
+            elif k in ("first_chapter", "death_chapter", "forbidden_before_chapter", "secret_unlock_chapter"):
                 try:
                     cur[k] = int(v)
                 except ValueError:
                     pass
+            elif k == "secret_keywords":
+                cur["secret_keywords"] = [w.strip().lower() for w in v.split(",") if w.strip()]
             elif k == "secret_fact":
                 cur["secret_fact"] = v
                 m = re.search(r"forbidden_reveal_before_chapter:\s*(\d+)", v)
@@ -131,8 +133,8 @@ def parse_world_rules_md(text: str) -> dict[str, Any]:
         ln = raw_ln.strip()
         if ln.startswith("## "):
             section = ln[3:].strip().lower()
-        elif "rule" in section and re.match(r"^\d+\.\s+", ln):
-            rules.append(re.sub(r"^\d+\.\s+", "", ln))
+        elif "rule" in section and (re.match(r"^\d+\.\s+", ln) or ln.startswith("- ")):
+            rules.append(re.sub(r"^(?:\d+\.\s+|-\s+)", "", ln))
         elif "timeline" in section and ln.startswith("- "):
             m = re.match(r"^-\s+Chapter\s+(\d+)\s*\(([^)]+)\):\s*(.+)$", ln, re.IGNORECASE)
             if m:
@@ -141,6 +143,14 @@ def parse_world_rules_md(text: str) -> dict[str, Any]:
                     "time_label": m.group(2).strip(),
                     "summary": m.group(3).strip(),
                 })
+            else:
+                m2 = re.match(r"^-\s+Chapter\s+(\d+)\s*:\s*(.+)$", ln, re.IGNORECASE)
+                if m2:
+                    timeline.append({
+                        "chapter": int(m2.group(1)),
+                        "time_label": f"Chapter {m2.group(1)}",
+                        "summary": m2.group(2).strip(),
+                    })
     return {"hard_rules": rules, "timeline": timeline}
 
 

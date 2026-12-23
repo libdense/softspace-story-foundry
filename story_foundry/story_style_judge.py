@@ -70,6 +70,9 @@ def extract_style_features(text: str) -> dict[str, Any]:
     slop_hits = [p for p in AI_SLOP_PHRASES if p in low]
     slop_per_100w = (len(slop_hits) * 100.0) / n_words
 
+    # Stray CJK / unexpected script leakage guard (critical for multilingual base models like Qwen4)
+    cjk_leaks = len(re.findall(r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]", text))
+
     # Type-token lexical diversity
     lex_div = len({w.lower() for w in words}) / n_words
 
@@ -92,6 +95,7 @@ def extract_style_features(text: str) -> dict[str, Any]:
         "em_dash_count": em_dash_count,
         "adverb_ly_pct": round(adverb_ly_pct, 2),
         "slop_hits": slop_hits,
+        "cjk_leaks": cjk_leaks,
         "lexical_diversity": round(lex_div, 3),
         "word_count": len(words),
         "sentence_count": len(sentences),
@@ -180,7 +184,7 @@ def score_passage_style(judge: dict[str, Any], text: str) -> dict[str, Any]:
 
     full_feat = extract_style_features(text)
     v = full_feat["vec"]
-    prob = _sigmoid(sum(w[i] * v[i] for i in range(len(w))) + b)
+    prob = _sigmoid(sum(w[i] * v[i] for i in range(len(w))) + b - 3.0 * full_feat["cjk_leaks"])
     dist = math.sqrt(sum((v[i] - centroid[i]) ** 2 for i in range(len(w))))
 
     para_scores: list[dict[str, Any]] = []

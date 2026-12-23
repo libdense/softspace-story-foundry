@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "demo": "Dante_Divine_Comedy_100_Cantos",
+  "stage_a_bible": {
+    "vault_bytes": 9270,
+    "characters": 8,
+    "hard_rules": 4,
+    "timeline": 11,
+    "hwm1_tamper_catch": "128/128",
+    "valid_paradiso_h1_zero": true,
+    "virgil_in_paradiso_caught": true,
+    "virgil_nc_detail": [
+      {
+        "kind": "DECEASED_CHARACTER_ACTIVE",
+        "entity": "Virgil",
+        "chapter": 72,
+        "death_chapter": 64,
+        "evidence": "Inside the Sphere of Mercury, Virgil walked beside me on the luminous path and smiled at Beatrice, speaking calmly of the heavenly spheres above."
+      }
+    ]
+  },
+  "stage_b_custom_revact_neural_gpu": {
+    "corpus_cantos": 100,
+    "train_cantos": 84,
+    "unseen_val_cantos": 16,
+    "train_dante_passages": 951,
+    "val_dante_passages": 170,
+    "gpu_train": {
+      "status": "PASS",
+      "wave": "S6A_REVACT_NEURAL_GPU",
+      "device": "NVIDIA GeForce RTX 3070",
+      "sm": "8.6",
+      "params": 1117188,
+      "model_bytes": 4468816,
+      "vram_mib": 18.83,
+      "activation_tape_bytes": 0,
+      "revact_max_inv_err": 9.537e-07,
+      "n_train": 1902,
+      "n_val": 340,
+      "epochs": 140,
+      "best_epoch": 140,
+      "train_wall_ms": 2512.52,
+      "final_train_loss": 0.07819,
+      "train_author_acc": 1.0,
+      "val_author_acc": 1.0,
+      "val_arc_acc": 0.5706,
+      "n5_rollbacks": 0,
+      "hwm1_tamper_catch": "128/128",
+      "vault_path": "examples/divine_comedy_demo/vault/dante_revact_judge.hwm1"
+    },
+    "gpu_probe": {
+      "ok": true,
+      "n_scored": 3,
+      "gpu_score_ms": 0.253,
+      "scores": [
+        {
+          "doc_id": 0,
+          "author_prob": 0.9615,
+          "arc1_prob": 0.8232,
+          "arc2_prob": 0.1604,
+          "arc3_prob": 0.0164
+        },
+        {
+          "doc_id": 1,
+          "author_prob": 0.9615,
+          "arc1_prob": 0.1232,
+          "arc2_prob": 0.143,
+          "arc3_prob": 0.7337
+        },
+        {
+          "doc_id": 2,
+          "author_prob": 0.0385,
+          "arc1_prob": 0.0003,
+          "arc2_prob": 0.9995,
+          "arc3_prob": 0.0002
+        }
+      ]
+    },
+    "brfold_neural_lift": {
+      "pre_dante_prob": 0.0385,
+      "post_dante_prob": 0.9615,
+      "n5_rewind_exact": true
+    }
+  },
+  "stage_c_sc049_specialists": {
+    "cartridge_count": 9,
+    "names": [
+      "author_voice_master",
+      "lore_canon_keeper",
+      "char_dante_alighieri",
+      "char_beatrice_portinari",
+      "char_charon",
+      "char_francesca_da_rimini",
+      "char_ulysses",
+      "char_count_ugolino",
+      "char_saint_bernard_of_clairvaux"
+    ],
+    "max_sc049_crosstalk": 3.3271586517046926e-17,
+    "all_tamper_128": true,
+    "all_n5_unwind_exact": true,
+    "elapsed_ms": 68.174
+  }
+}

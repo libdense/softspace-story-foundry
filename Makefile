@@ -16,7 +16,7 @@ bin/story_foundry_cpu_gcc: src/story_foundry_cpu_ref.c include/story_bible_sheaf
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -Iinclude src/story_foundry_cpu_ref.c -o $@
 
-cuda: bin/story_style_judge_sm75_sm86
+cuda: bin/story_style_judge_sm75_sm86 bin/story_revact_neural_sm75_sm86
 
 bin/story_style_judge_sm75_sm86: cuda/story_style_judge_sm75_sm86.cu include/story_style_oracle.h
 	@mkdir -p bin
@@ -24,6 +24,13 @@ bin/story_style_judge_sm75_sm86: cuda/story_style_judge_sm75_sm86.cu include/sto
 	  -gencode arch=compute_75,code=sm_75 \
 	  -gencode arch=compute_86,code=sm_86 \
 	  -Iinclude cuda/story_style_judge_sm75_sm86.cu -o $@
+
+bin/story_revact_neural_sm75_sm86: cuda/story_revact_neural_sm75_sm86.cu include/story_revact_neural.h
+	@mkdir -p bin
+	$(NVCC) $(NVCC_CCBIN) -O3 --fmad=false \
+	  -gencode arch=compute_75,code=sm_75 \
+	  -gencode arch=compute_86,code=sm_86 \
+	  -Iinclude cuda/story_revact_neural_sm75_sm86.cu -o $@
 
 lean:
 	$(LEAN) -DwarningAsError=true lean/StoryFoundryProofs.lean

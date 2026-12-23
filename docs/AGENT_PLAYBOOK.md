@@ -23,6 +23,7 @@ This playbook defines the exact operating protocol for an Antigravity agent driv
 | Tool Name | Purpose | Typical Latency |
 | :--- | :--- | :--- |
 | `story_detect_hardware` | Inspect GPU VRAM, system RAM, CPU cores, and recommended profile | `< 20 ms` |
+| `story_score_neural_judge` | Score candidate scenes on GPU using a trained 1.12M-param `RevAct-Sp(4)` `.hwm1` vault | `< 1.0 ms` |
 | `story_crystallize_bible` | Compile `bible/*.md` into tamper-authenticated `story_bible.hwm1` (`128/128` catch) | `~2 ms` |
 | `story_train_specialists` | Train Style Judge + orthogonal `SC-049` `.mlora.hwm1` specialist bank | `~25 ms` (offline bank) |
 | `story_check_continuity` | Run `sheaf-ipr` (`H^1 == 0`) continuity audit on a scene for a specific chapter | `< 0.5 ms` |

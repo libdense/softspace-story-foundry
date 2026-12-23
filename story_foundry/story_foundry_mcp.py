@@ -37,6 +37,7 @@ from story_foundry.story_hybrid_orchestrator import (
     select_best_b4_candidate,
     surgical_brfold_paragraph_splice,
 )
+from story_foundry.story_neural_dataset import score_passages_gpu
 from story_foundry.story_style_judge import score_passage_style
 from story_foundry.story_train_pipeline import train_orthogonal_specialist_bank
 
@@ -125,6 +126,18 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
         "description": "Inspect GPU VRAM, system RAM, CPU cores, and recommended pure-softspace local profile.",
         "inputSchema": {"type": "object", "properties": {}},
     },
+    {
+        "name": "story_score_neural_judge",
+        "description": "Score one or more passages on GPU (< 1 ms) using a trained 1.12M-param RevAct-Sp(4) .hwm1 neural style/arc vault.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "revact_vault": {"type": "string"},
+                "passages": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["revact_vault", "passages"],
+        },
+    },
 ]
 
 
@@ -165,6 +178,11 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
         )
     if name == "story_detect_hardware":
         return detect_hardware()
+    if name == "story_score_neural_judge":
+        bin_path = Path(__file__).resolve().parent.parent / "bin/story_revact_neural_sm75_sm86"
+        if not bin_path.exists():
+            return {"ok": False, "error": "missing_binary:run_make_cuda"}
+        return score_passages_gpu(bin_path, Path(args["revact_vault"]), list(args["passages"]))
     return {"ok": False, "error": f"unknown_tool:{name}"}
 
 
@@ -226,7 +244,7 @@ def run_selftest(repo_root: Path) -> dict[str, Any]:
     cont_payload = json.loads(r_cont["result"]["content"][0]["text"])
     ok = (
         r_init["result"]["serverInfo"]["name"] == "softspace-story-foundry"
-        and len(r_list["result"]["tools"]) == 7
+        and len(r_list["result"]["tools"]) == 8
         and "result" in r_hw
         and (cont_payload["h1_zero"] is False)
         and (cont_payload["cocycle_count"] >= 1)

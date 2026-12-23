@@ -28,3 +28,11 @@
 - Confirmed `SoftspaceOracle v6 --strict-zero-lut` `12/12 PASS` (`purity=1.0`, `rlvr=1.0`, `v=[]`, `bn=[]`).
 - Confirmed 6-way cross-architecture bit-exact parity (`0x00c60d2ad8cb55c7`) adding ARM64 RK3588 (`orangepi5plus`, `9.80 MiB` PeakRSS) and ARM64 Rockchip64 (`renegade1`, `10.66 MiB` PeakRSS).
 - Confirmed static hygiene (`0` em dashes in `.md`, `0` hardcoded absolute host paths, `0` Python `assert` statements).
+
+### Wave `S6`: Custom GPU Neural `RevAct-Sp(4)` Model, Live `Qwen4` Bridge & 100-Canto *Divine Comedy* Demo
+- Built portable `sm_75`/`sm_86` `1,117,188`-parameter `RevAct-Sp(4)` GPU trainer/scorer (`cuda/story_revact_neural_sm75_sm86.cu`, `0 B` activation tape, `0 B` stack/spills, `0` `sm_75 LDGSTS`, `0` FMA, `0` `cudaMemset`, `0` `libm`, CUDA Graph fused training loop, `0 B` hot PCIe transfers).
+- **Peer Review Defects Caught & Remediated During Wave `S6`:**
+  1. *Unbounded coupling amplification:* Initial `0.25f` raw residual coupling caused `revact_max_inv_err = 1.76e-2` and saturated canticle heads. Added unit-RMS `h0` normalization (`0` `libm` Newton-Raphson `rsqrt`) + 1-Lipschitz `0.0625f * srn_smooth_act(d)` coupling + shifted rational softmax on Heads `1..3`, cutting `revact_max_inv_err` to **`9.537e-07`** and lifting 16-unseen-canto 3-canticle accuracy to **`58.24%`** (`100.0%` author-vs-slop).
+  2. *Human-friendly Bible parser:* Extended `story_crystallizer.py` to normalize spaced keys (`Death Chapter`, `Secret Unlock Chapter`, `Secret Keywords`) and both bulleted/numbered rules & timelines, catching Virgil illegally appearing in Paradiso Chapter 72 (`DECEASED_CHARACTER_ACTIVE`).
+  3. *Stray CJK token guard:* Live `Qwen4-35B-A3B` Paradiso generation exhibited occasional stray CJK tokens (`\u4e00-\u9fff`) at `temp=0.65`; added a `-3.0 * cjk_leaks` penalty inside `story_style_judge.py` so `B=4` candidate selection automatically filters out script-leaking branches.
+- Verified `SoftspaceOracle v6 --strict-zero-lut` **`18/18 PASS`** (`purity=1.0`, `v=[]`, `bn=[]`).

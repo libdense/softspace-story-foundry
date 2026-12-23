@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "demo": "Dante_Divine_Comedy_100_Cantos",
+  "stage_a_bible": {
+    "vault_bytes": 9270,
+    "characters": 8,
+    "hard_rules": 4,
+    "timeline": 11,
+    "hwm1_tamper_catch": "128/128",
+    "valid_paradiso_h1_zero": true,
+    "virgil_in_paradiso_caught": true,
+    "virgil_nc_detail": [
+      {
+        "kind": "DECEASED_CHARACTER_ACTIVE",
+        "entity": "Virgil",
+        "chapter": 72,
+        "death_chapter": 64,
+        "evidence": "Inside the Sphere of Mercury, Virgil walked beside me on the luminous path and smiled at Beatrice, speaking calmly of the heavenly spheres above."
+      }
+    ]
+  },
+  "stage_b_custom_revact_neural_gpu": {
+    "corpus_cantos": 100,
+    "train_cantos": 84,
+    "unseen_val_cantos": 16,
+    "train_dante_passages": 951,
+    "val_dante_passages": 170,
+    "gpu_train": {
+      "status": "PASS",
+      "wave": "S6A_REVACT_NEURAL_GPU",
+      "device": "NVIDIA GeForce RTX 3070",
+      "sm": "8.6",
+      "params": 1117188,
+      "model_bytes": 4468816,
+      "vram_mib": 18.83,
+      "activation_tape_bytes": 0,
+      "revact_max_inv_err": 9.537e-07,
+      "n_train": 1902,
+      "n_val": 340,
+      "epochs": 140,
+      "best_epoch": 140,
+      "train_wall_ms": 2273.02,
+      "final_train_loss": 0.07957,
+      "train_author_acc": 1.0,
+      "val_author_acc": 1.0,
+      "val_arc_acc": 0.5824,
+      "n5_rollbacks": 0,
+      "hwm1_tamper_catch": "128/128",
+      "vault_path": "examples/divine_comedy_demo/vault/dante_revact_judge.hwm1"
+    },
+    "gpu_probe": {
+      "ok": true,
+      "n_scored": 3,
+      "gpu_score_ms": 0.259,
+      "scores": [
+        {
+          "doc_id": 0,
+          "author_prob": 0.9615,
+          "arc1_prob": 0.8261,
+          "arc2_prob": 0.1598,
+          "arc3_prob": 0.0141
+        },
+        {
+          "doc_id": 1,
+          "author_prob": 0.9615,
+          "arc1_prob": 0.1361,
+          "arc2_prob": 0.1126,
+          "arc3_prob": 0.7513
+        },
+        {
+          "doc_id": 2,
+          "author_prob": 0.0385,
+          "arc1_prob": 0.0005,
+          "arc2_prob": 0.9994,
+          "arc3_prob": 0.0001
+        }
+      ]
+    },
+    "brfold_neural_lift": {
+      "pre_dante_prob": 0.0385,
+      "post_dante_prob": 0.9615,
+      "n5_rewind_exact": true
+    }
+  },
+  "stage_c_sc049_specialists": {
+    "cartridge_count": 9,
+    "names": [
+      "author_voice_master",
+      "lore_canon_keeper",
+      "char_dante_alighieri",
+      "char_beatrice_portinari",
+      "char_charon",
+      "char_francesca_da_rimini",
+      "char_ulysses",
+      "char_count_ugolino",
+      "char_saint_bernard_of_clairvaux"
+    ],
+    "max_sc049_crosstalk": 3.3271586517046926e-17,
+    "all_tamper_128": true,
+    "all_n5_unwind_exact": true,
+    "elapsed_ms": 59.357
+  },
+  "stage_d_live_qwen4_mlora": {
+    "status": "PASS",
+    "mlora_init": {
+      "ok": true,
+      "path": "examples/divine_comedy_demo/vault/dante_voice_master.mlora.hwm1",
+      "bytes": 7864384,
+      "params": 3932160,
+      "imp3_mac32": "0x6ff5381a"
+    },
+    "mount_init_ms": 0.4598,
+    "mount_after_ms": 0.4696,
+    "grpo_steps": 12,
+    "train_steps_ok": 12,
+    "hwm1_tamper_catch": "128/128",
+    "n5_unmount_exact": true,
+    "before_base_qwen4": [
+      {
+        "prompt": "Inferno_Circle8_Bolgia",
+        "chapter_num": 26,
+        "mean_revact_dante_prob": 0.9615,
+        "best_revact_dante_prob": 0.9615,
+        "winner_h1_zero": true,
+        "tok_per_s": 5.35,
+        "decode_s": 119.618,
+        "best_excerpt": "Now upon the bridge were we come, and cast\nOur eyes around, andlistening too, to heed\nWhat sounded from the hollow of the abyss.\nNowhere a spirit walked, nor anywhere\nI heard the sound of anything, save voices only,\nWhich from the hidden flames made themselves heard.\nAnd as the flame of a lamp, dying, seems to thee\nTo struggle, and to vanish, if thou turn\nThy little window from the light, again\nIt glads thy heart, as thou again it learest:\nSo seemed each tongue of flame to us, which bent\nEach as the voice which iss"
+      },
+      {
+        "prompt": "Paradiso_Sphere_Beatrice",
+        "chapter_num": 72,
+        "mean_revact_dante_prob": 0.9615,
+        "best_revact_dante_prob": 0.9615,
+        "winner_h1_zero": true,
+        "tok_per_s": 5.57,
+        "decode_s": 114.029,
+        "best_excerpt": "No\u2014count thou not the lamps, but note the mind\nThat kindles them: for as, through water gliding\nClear, and never troubled with either tide,\nA herd of little fishes, that doth feed\nThere, and above the deep transparent bed\nShows all its number, when the eye descends;\nAnd, passing, something of itself foregoes\nSo slight, that with the first it seems not gone:\nEven thus, emitting more of gladness round\nThan it beholds, or thou beholdest, each\nUpon his own\u5f55 merit seems to be\nA lamp of glass, within which flame is pent."
+      }
+    ],
+    "after_dante_qwen4": [
+      {
+        "prompt": "Inferno_Circle8_Bolgia",
+        "chapter_num": 26,
+        "mean_revact_dante_prob": 0.9615,
+        "best_revact_dante_prob": 0.9615,
+        "winner_h1_zero": true,
+        "tok_per_s": 6.1,
+        "decode_s": 104.941,
+        "best_excerpt": "Now upon that frontier of the rock did'st thou\nDescend, and spied'st, beneath, the ruinous arch\nThat, broken, lacked the third aperture, like\nUnto that which is broken by the stream\nWhere Tronto flows below the mountain-gorge.\nAnd, as in the late dusk, the pilgrim swift\nHad marked, so when we were arrived beneath,\nOn th' other side a little space, I espied\nOne, moving all the time along the tear\nThat to the other pair of stairs unjoins,\nMuttering and striking himself with his own palm.\n\"O weary souls of wretched mo"
+      },
+      {
+        "prompt": "Paradiso_Sphere_Beatrice",
+        "chapter_num": 72,
+        "mean_revact_dante_prob": 0.9615,
+        "best_revact_dante_prob": 0.9615,
+        "winner_h1_zero": true,
+        "tok_per_s": 5.88,
+        "decode_s": 106.753,
+        "best_excerpt": "No later light than when the morning star\nBethinketh not to lose her wonted beam,\nYet rises: through the calm of that clear lake,\nTransparent, serene, of crystal\u6e29\u5ea6,\nAs through a glass that neither ray turns back\nNor takes, the rising spirits sign were near \u2014\nEach in his face it sparkled, and mine eye,\nSteadfast and weighing, disswas not from the sight.\n\nO blind avarice! O ill-welling desire\nOf mortals! thou hast made us lose, at price\nOf being blest, the light above. And now,\nEven as the fish, through\u6c47\u603b of the wave"
+      }
+    ],
+    "elapsed_s": 878.61
+  }
+}
