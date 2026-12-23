@@ -1,10 +1,10 @@
-# Crystallizing Your Story Bible
+# crystallizing your story bible & style rules
 
-Long novels fail in local AI workflows when models forget who died three chapters ago, reveal a twist too early, or invent magic the setting forbids. `softspace-story-foundry` solves this by compiling your Markdown planning notes into an authenticated binary **Story Bible vault (`story_bible.hwm1`)** checked deterministically by **`sheaf-ipr` (`H^1 == 0`)**.
+Long novels fail in local ai workflows when models forget who died three chapters ago, reveal a twist too early, slip into generic typography, or invent magic the setting forbids. `softspace-story-foundry` solves this by compiling your markdown planning notes into an authenticated binary **story bible vault (`story_bible.hwm1`)** enforced deterministically by **`sheaf-ipr` (`h^1 == 0`)** and **`story-prose-oracle` (`SP-1..SP-16`)**.
 
 ---
 
-## 1. Formatting `bible/characters.md`
+## 1. formatting `bible/characters.md`
 
 Use one `## Character Name` heading per character, followed by bullet fields:
 
@@ -24,9 +24,9 @@ Use one `## Character Name` heading per character, followed by bullet fields:
 - Backstory: Harbor magistrate killed when the outer breakwater gave way in Chapter 1.
 ```
 
-### Supported Character Fields
+### supported character fields
 
-| Field | Effect in `Sheaf-IPR` Continuity Auditor |
+| field | effect in `sheaf-ipr` continuity auditor |
 | :--- | :--- |
 | `Status` | `alive` or `deceased`. Deceased characters are monitored after `Death Chapter` |
 | `Death Chapter` | Integer chapter number. Active dialogue or physical actions after this chapter trigger `DECEASED_CHARACTER_ACTIVE` unless `is_flashback=true` |
@@ -38,7 +38,7 @@ Use one `## Character Name` heading per character, followed by bullet fields:
 
 ---
 
-## 2. Formatting `bible/world_rules.md`
+## 2. formatting `bible/world_rules.md`
 
 Organize your setting invariants and chapter chronology under `## Hard Rules` and `## Timeline`:
 
@@ -56,9 +56,9 @@ Organize your setting invariants and chapter chronology under `## Hard Rules` an
 
 ---
 
-## 3. Formatting `bible/style_rules.md` (`StoryProseOracle` Contract)
+## 3. formatting `bible/style_rules.md` (`story-prose-oracle` contract)
 
-Add `bible/style_rules.md` inside your `bible/` folder so `story_crystallizer.py` seals your exact writing-style, typography, and POV laws directly inside `story_bible.hwm1`:
+Add `bible/style_rules.md` inside your `bible/` folder so `story_crystallizer.py` seals your exact writing-style, typography, and pov laws directly inside `story_bible.hwm1`:
 
 ```markdown
 # StoryProseOracle Contract
@@ -81,19 +81,19 @@ Add `bible/style_rules.md` inside your `bible/` folder so `story_crystallizer.py
 - Target Voice: spare maritime noir with crisp dialogue and concrete sensory detail
 ```
 
-### Large Context Window vs. Crystallized Vault
+### large context window vs. crystallized vault
 
 Use **both** together for long novels and multi-book series:
-- **Large Context Window (`Qwen4` 1T 3-tier `O(1)` KV / `DeepSeek` 128K):** Holds full prior chapters so the model feels your living narrative momentum, emotional callbacks, and pacing rhythm organically.
-- **Crystallized Vault (`story_bible.hwm1`):** Enforces non-negotiable invariants deterministically (`0` drift across 100+ chapters): character fates, secret locks, world rules, and your 16-class `StoryProseOracle` typography/style contract. Your Antigravity agent is instructed to proactively propose crystallizing new facts right after every approved chapter.
+- **large context window (`qwen4` 1t 3-tier `o(1)` kv / `deepseek` 128k):** holds full prior chapters so the model feels your living narrative momentum, emotional callbacks, and pacing rhythm organically.
+- **crystallized vault (`story_bible.hwm1`):** enforces non-negotiable invariants deterministically (`0` drift across 100+ chapters): character fates, secret locks, world rules, and your 16-class `story-prose-oracle` typography/style contract. Your `antigravity` agent is instructed to proactively propose crystallizing new facts right after every approved chapter.
 
 ---
 
-## 4. Compiling & Verifying Your Vault
+## 4. compiling & verifying your vault
 
 Run the crystallizer whenever you edit any file in `bible/`:
 
-```bash
+```sh
 python3 -B -O story_foundry/story_crystallizer.py \
   --bible-dir my_novel/bible \
   --out-dir my_novel/vault \
@@ -101,7 +101,7 @@ python3 -B -O story_foundry/story_crystallizer.py \
 ```
 
 What happens under the hood:
-1. All `.md` files in `bible/` are parsed into a deterministic canonical graph.
-2. The payload is packed into `story_bible.hwm1` with an authenticated `HWM1` header and keyed ARX `MAC32` integrity seal (`128/128` 1-bit tamper catch verified automatically on every build).
-3. A human-readable mirror `story_bible.json` is written alongside the binary vault so your Antigravity agent can inspect character cards cleanly while all automated audits verify `story_bible.hwm1` before reading.
-4. When `--test-scene` is provided, `check_scene_continuity_sheaf()` verifies `H^1 == 0` in under 0.5 ms and reports any detected continuity cocycle with the exact offending sentence.
+1. All `.md` files in `bible/` (`characters.md`, `world_rules.md`, `style_rules.md`) are parsed into a deterministic canonical graph.
+2. The payload is packed into `story_bible.hwm1` with an authenticated `hwm1` header and keyed arx/blake2s integrity seal (`128/128` 1-bit tamper catch verified automatically on every build).
+3. A human-readable mirror `story_bible_crystallized.json` is written alongside the binary vault so your `antigravity` agent can inspect character cards cleanly while all automated audits verify `story_bible.hwm1` before reading.
+4. When `--test-scene` is provided, `check_scene_continuity_sheaf()` verifies `h^1 == 0` in under `0.5 ms` and reports any detected continuity cocycle with the exact offending sentence.
