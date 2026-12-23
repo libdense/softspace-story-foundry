@@ -36,3 +36,10 @@
   2. *Human-friendly Bible parser:* Extended `story_crystallizer.py` to normalize spaced keys (`Death Chapter`, `Secret Unlock Chapter`, `Secret Keywords`) and both bulleted/numbered rules & timelines, catching Virgil illegally appearing in Paradiso Chapter 72 (`DECEASED_CHARACTER_ACTIVE`).
   3. *Stray CJK token guard:* Live `Qwen4-35B-A3B` Paradiso generation exhibited occasional stray CJK tokens (`\u4e00-\u9fff`) at `temp=0.65`; added a `-3.0 * cjk_leaks` penalty inside `story_style_judge.py` so `B=4` candidate selection automatically filters out script-leaking branches.
 - Verified `SoftspaceOracle v6 --strict-zero-lut` **`18/18 PASS`** (`purity=1.0`, `v=[]`, `bn=[]`).
+
+### Wave `S7`: `StoryProseOracle` (`SP-1..SP-16`), `StoryBranchTree16K` & Hyperfactor-IPR Narrative Collapse
+- Built C11 `include/story_prose_oracle.h` (`585.7 ns`/audit, exact `64 B` POD structs), C11 `include/story_ipr_branch_tree.h` (exact `16,384 B` L1d `StoryBranchTree16K`, `3.22 ns`/fork, `memcmp == 0` `N5` XOR splice/undo), Python `story_prose_oracle.py` (`SP-1..SP-16`, `bible/style_rules.md` crystallization), and `story_ipr_engine.py` (`t < 0` backward prehistory planner + `RG-IPR` cross-branch paragraph collapse + Da'at promotion gate).
+- **Peer Review Defects Caught & Remediated During Wave `S7`:**
+  1. *Duplicate-paragraph splice guard & `SP-16` excision:* Initial `RG-IPR` splice replaced an LLM meta-chatter opener (`"Sure! Here is your scene:"`) with Branch 0's paragraph 0, duplicating paragraph 0 in the collapsed output. Added `other_paras_norm` duplicate prevention plus direct `SP-16_META_CHATTER_LEAK` paragraph excision so the collapsed output produces the exact non-duplicated `10,000 bp` 2-paragraph scene.
+  2. *Standalone CLI imports:* Added `sys.path` package guards to `story_crystallizer.py`, `story_prose_oracle.py`, and `story_ipr_engine.py` so every module runs identically via `python3 -B -O path/to/file.py` or package import.
+- Verified `SoftspaceOracle v6 --strict-zero-lut` **`23/23 PASS`** (`purity=1.0`, `v=[]`, `bn=[]`), ASan/UBSan clean, and ARM64 RK3588 parity clean.

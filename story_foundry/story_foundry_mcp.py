@@ -37,7 +37,12 @@ from story_foundry.story_hybrid_orchestrator import (
     select_best_b4_candidate,
     surgical_brfold_paragraph_splice,
 )
+from story_foundry.story_ipr_engine import (
+    hyperfactor_ipr_collapse_scene,
+    plan_backward_prehistory_constraints,
+)
 from story_foundry.story_neural_dataset import score_passages_gpu
+from story_foundry.story_prose_oracle import audit_scene_prose_oracle
 from story_foundry.story_style_judge import score_passage_style
 from story_foundry.story_train_pipeline import train_orthogonal_specialist_bank
 
@@ -138,6 +143,57 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "required": ["revact_vault", "passages"],
         },
     },
+    {
+        "name": "story_prose_oracle_audit",
+        "description": "Run the 16-class StoryProseOracle (SP-1..SP-16: typography, em-dashes, AI slop, POV head-hop, CJK leak, banned lexicon, Sheaf-IPR canon) returning 0..10000 bp purity and per-paragraph BrFold fix directives.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "bible_vault": {"type": "string"},
+                "scene_text": {"type": "string"},
+                "chapter_num": {"type": "integer"},
+                "pov_character": {"type": "string"},
+                "goal_anchors": {"type": "array", "items": {"type": "string"}},
+                "judge_path": {"type": "string"},
+                "is_flashback": {"type": "boolean"},
+            },
+            "required": ["bible_vault", "scene_text", "chapter_num"],
+        },
+    },
+    {
+        "name": "story_ipr_plan_prehistory",
+        "description": "Compute backward t<0 IPR narrative constraints (barred deceased characters, locked secrets, required destination anchors, recommended SC-049 specialist mix) before drafting.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "bible_vault": {"type": "string"},
+                "chapter_num": {"type": "integer"},
+                "pov_character": {"type": "string"},
+                "destination_goal": {"type": "string"},
+                "required_anchors": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["bible_vault", "chapter_num", "pov_character", "destination_goal", "required_anchors"],
+        },
+    },
+    {
+        "name": "story_ipr_collapse_scene",
+        "description": "Run Hyperfactor-IPR zero-cost branch evaluation, RG-IPR cross-branch paragraph splice collapse (with N5 XOR undo & Brent cycle guard), and Da'at literary promotion gate (>= min_promote_bp).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "bible_vault": {"type": "string"},
+                "candidates": {"type": "array", "items": {"type": "string"}},
+                "chapter_num": {"type": "integer"},
+                "pov_character": {"type": "string"},
+                "goal_anchors": {"type": "array", "items": {"type": "string"}},
+                "judge_path": {"type": "string"},
+                "specialist_tags": {"type": "array", "items": {"type": "string"}},
+                "min_promote_bp": {"type": "integer"},
+                "is_flashback": {"type": "boolean"},
+            },
+            "required": ["bible_vault", "candidates", "chapter_num"],
+        },
+    },
 ]
 
 
@@ -183,6 +239,49 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
         if not bin_path.exists():
             return {"ok": False, "error": "missing_binary:run_make_cuda"}
         return score_passages_gpu(bin_path, Path(args["revact_vault"]), list(args["passages"]))
+    if name == "story_prose_oracle_audit":
+        ok, canon = verify_and_unpack_bible_hwm1(Path(args["bible_vault"]).read_bytes())
+        if not ok:
+            return {"ok": False, "error": f"invalid_vault:{canon}"}
+        j_path = str(args.get("judge_path", "")).strip()
+        judge = json.loads(Path(j_path).read_text(encoding="utf-8")) if j_path else None
+        return audit_scene_prose_oracle(
+            str(args["scene_text"]),
+            canon=canon,
+            judge=judge,
+            chapter_num=int(args["chapter_num"]),
+            pov_character=str(args.get("pov_character", "")),
+            goal_anchors=list(args.get("goal_anchors") or []),
+            is_flashback=bool(args.get("is_flashback", False)),
+        )
+    if name == "story_ipr_plan_prehistory":
+        ok, canon = verify_and_unpack_bible_hwm1(Path(args["bible_vault"]).read_bytes())
+        if not ok:
+            return {"ok": False, "error": f"invalid_vault:{canon}"}
+        return plan_backward_prehistory_constraints(
+            canon,
+            int(args["chapter_num"]),
+            str(args["pov_character"]),
+            str(args["destination_goal"]),
+            list(args.get("required_anchors") or []),
+        )
+    if name == "story_ipr_collapse_scene":
+        ok, canon = verify_and_unpack_bible_hwm1(Path(args["bible_vault"]).read_bytes())
+        if not ok:
+            return {"ok": False, "error": f"invalid_vault:{canon}"}
+        j_path = str(args.get("judge_path", "")).strip()
+        judge = json.loads(Path(j_path).read_text(encoding="utf-8")) if j_path else None
+        return hyperfactor_ipr_collapse_scene(
+            canon=canon,
+            candidates=list(args["candidates"]),
+            chapter_num=int(args["chapter_num"]),
+            pov_character=str(args.get("pov_character", "")),
+            goal_anchors=list(args.get("goal_anchors") or []),
+            judge=judge,
+            specialist_tags=list(args.get("specialist_tags") or []),
+            min_promote_bp=int(args.get("min_promote_bp", 9400)),
+            is_flashback=bool(args.get("is_flashback", False)),
+        )
     return {"ok": False, "error": f"unknown_tool:{name}"}
 
 
@@ -244,7 +343,7 @@ def run_selftest(repo_root: Path) -> dict[str, Any]:
     cont_payload = json.loads(r_cont["result"]["content"][0]["text"])
     ok = (
         r_init["result"]["serverInfo"]["name"] == "softspace-story-foundry"
-        and len(r_list["result"]["tools"]) == 8
+        and len(r_list["result"]["tools"]) == 11
         and "result" in r_hw
         and (cont_payload["h1_zero"] is False)
         and (cont_payload["cocycle_count"] >= 1)

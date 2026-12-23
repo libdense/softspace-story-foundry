@@ -1,0 +1,1 @@
+{"status":"PASS","wave":"S7_PROSE_ORACLE_AND_IPR_TREE","oracle_cfg_bytes":64,"branch_tree_bytes":16384,"clean_bp":10000,"emdash_caught":1,"cjk_hard_veto":1,"typo_caught":1,"spo_ns_per_audit":627.5,"branch_fork_ns":3.22,"n5_splice_undo_memcmp_zero":1,"collapse_winner":42,"anti_dce":"0x0000000000000000"}

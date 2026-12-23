@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "wave": "S7_HYPERFACTOR_IPR_COLLAPSE",
+  "prehistory_plan": {
+    "schema": "story_ipr_prehistory_plan_v1",
+    "chapter_num": 3,
+    "pov_character": "Mira Vance",
+    "destination_goal": "Mira discovers the four missing rivets and climbs before the swell returns.",
+    "required_t_minus_anchors": [
+      "rivets",
+      "swell"
+    ],
+    "recommended_sc049_specialists": [
+      "author_voice_master",
+      "lore_canon_keeper",
+      "char_mira_vance"
+    ],
+    "hard_barred_characters": [
+      "Lord Caelen (deceased Ch 1)"
+    ],
+    "locked_secrets": [
+      {
+        "character": "Warden Corvus",
+        "unlock_chapter": 5,
+        "keywords": [
+          "corvus",
+          "sabotaged",
+          "breakwater",
+          "sluice"
+        ]
+      }
+    ],
+    "large_context_guidance": "Pin prior chapters and active arc prose in Q4PrefixTree16K Slot 0 for organic narrative momentum; enforce hard character fates, secret locks, and typography laws deterministically via crystallized story_bible.hwm1 and StoryProseOracle."
+  },
+  "collapse_result": {
+    "ok": true,
+    "schema": "story_ipr_collapse_v1",
+    "promoted": true,
+    "min_promote_bp": 9400,
+    "best_single_branch": 3,
+    "best_single_bp": 5100,
+    "collapsed_purity_bp": 10000,
+    "collapsed_h1_zero": true,
+    "collapsed_style_prob": 0.9717,
+    "collapsed_hard_vetoes": [],
+    "collapsed_soft_warnings": [],
+    "rg_ipr_splices": [
+      {
+        "paragraph_idx": 0,
+        "donor_branch": -1,
+        "action": "excise_sp16_meta_chatter",
+        "scene_bp_before": 5100,
+        "scene_bp_after": 10000,
+        "n5_rewind_exact": true
+      }
+    ],
+    "promoted_text": "The tide dropped three inches before dawn. Mira held the brass lantern low over the salt-crusted ledger and counted four missing rivets along the iron sluice plate.\n\n\"Two minutes before the swell returns,\" Torin called from the wall above. His cedar staff tapped twice on the wet stone. \"Read the bolt marks and climb.\"",
+    "brfold_remaining_directives": [],
+    "branch_summary": [
+      {
+        "branch_id": 0,
+        "specialist_mix": "author_voice+char_mira",
+        "hard_ok": false,
+        "purity_bp": 3957,
+        "style_prob": 0.0828,
+        "hard_vetoes": [
+          "SP-7_CJK_OR_SCRIPT_LEAK"
+        ],
+        "soft_warnings": [
+          "SP-13_STYLE_DRIFT_FLOOR"
+        ]
+      },
+      {
+        "branch_id": 1,
+        "specialist_mix": "author_voice+char_torin",
+        "hard_ok": false,
+        "purity_bp": 3213,
+        "style_prob": 0.0651,
+        "hard_vetoes": [
+          "SP-2_EM_DASH_SPAM"
+        ],
+        "soft_warnings": [
+          "SP-1_AI_SLOP_CLICHE",
+          "SP-9_MISSING_GOAL_ANCHOR",
+          "SP-13_STYLE_DRIFT_FLOOR"
+        ]
+      },
+      {
+        "branch_id": 2,
+        "specialist_mix": "author_voice+lore_keeper",
+        "hard_ok": false,
+        "purity_bp": 4400,
+        "style_prob": 0.9719,
+        "hard_vetoes": [
+          "SP-12_CANON_SHEAF_H1"
+        ],
+        "soft_warnings": [
+          "SP-9_MISSING_GOAL_ANCHOR"
+        ]
+      },
+      {
+        "branch_id": 3,
+        "specialist_mix": "author_voice+pacing",
+        "hard_ok": false,
+        "purity_bp": 5100,
+        "style_prob": 0.9706,
+        "hard_vetoes": [
+          "SP-16_META_CHATTER_LEAK"
+        ],
+        "soft_warnings": [
+          "SP-14_TYPOGRAPHY_SPACING"
+        ]
+      }
+    ],
+    "elapsed_ms": 3.215
+  },
+  "bp_gain_over_worst": 6787
+}

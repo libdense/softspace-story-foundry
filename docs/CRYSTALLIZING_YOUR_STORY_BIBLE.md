@@ -56,7 +56,40 @@ Organize your setting invariants and chapter chronology under `## Hard Rules` an
 
 ---
 
-## 3. Compiling & Verifying Your Vault
+## 3. Formatting `bible/style_rules.md` (`StoryProseOracle` Contract)
+
+Add `bible/style_rules.md` inside your `bible/` folder so `story_crystallizer.py` seals your exact writing-style, typography, and POV laws directly inside `story_bible.hwm1`:
+
+```markdown
+# StoryProseOracle Contract
+
+- Min Purity BP: 9400
+- Min Style Prob: 0.70
+- Forbid Em Dash: true
+- Max Em Dashes Per 100w: 0.0
+- Forbid Smart Quote Mix: true
+- Forbid Double Spaces: true
+- Max Ellipses Per 100w: 0.5
+- Max Excl Per 100w: 1.0
+- Max Ly Adverb Pct: 3.0
+- Max Filter Words Per 100w: 4.0
+- Max Passive Per 100w: 4.5
+- Min Burstiness Std: 2.2
+- Forbid CJK Leak: true
+- POV Mode: third_limited
+- Banned Words: okay, literally, vibe, awesome, basically
+- Target Voice: spare maritime noir with crisp dialogue and concrete sensory detail
+```
+
+### Large Context Window vs. Crystallized Vault
+
+Use **both** together for long novels and multi-book series:
+- **Large Context Window (`Qwen4` 1T 3-tier `O(1)` KV / `DeepSeek` 128K):** Holds full prior chapters so the model feels your living narrative momentum, emotional callbacks, and pacing rhythm organically.
+- **Crystallized Vault (`story_bible.hwm1`):** Enforces non-negotiable invariants deterministically (`0` drift across 100+ chapters): character fates, secret locks, world rules, and your 16-class `StoryProseOracle` typography/style contract. Your Antigravity agent is instructed to proactively propose crystallizing new facts right after every approved chapter.
+
+---
+
+## 4. Compiling & Verifying Your Vault
 
 Run the crystallizer whenever you edit any file in `bible/`:
 

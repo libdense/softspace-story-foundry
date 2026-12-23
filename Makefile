@@ -10,11 +10,15 @@ CUDA_ARCH  ?= sm_86
 
 all: cpu cuda
 
-cpu: bin/story_foundry_cpu_gcc
+cpu: bin/story_foundry_cpu_gcc bin/story_wave_s7_bench
 
 bin/story_foundry_cpu_gcc: src/story_foundry_cpu_ref.c include/story_bible_sheaf.h include/story_style_oracle.h
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -Iinclude src/story_foundry_cpu_ref.c -o $@
+
+bin/story_wave_s7_bench: src/story_wave_s7_bench.c include/story_prose_oracle.h include/story_ipr_branch_tree.h
+	@mkdir -p bin
+	$(CC) $(CFLAGS) -Iinclude src/story_wave_s7_bench.c -o $@
 
 cuda: bin/story_style_judge_sm75_sm86 bin/story_revact_neural_sm75_sm86
 
@@ -47,10 +51,13 @@ starter-e2e:
 	  --out-dir examples/starter_novel/vault
 	python3 -B -O story_foundry/story_hybrid_orchestrator.py \
 	  --vault-dir examples/starter_novel/vault --selftest
+	python3 -B -O story_foundry/story_ipr_engine.py \
+	  --vault-dir examples/starter_novel/vault --selftest
 	python3 -B -O story_foundry/story_foundry_mcp.py --selftest
 
 test: cpu cuda starter-e2e
 	./bin/story_foundry_cpu_gcc
+	./bin/story_wave_s7_bench
 	./bin/story_style_judge_sm75_sm86
 
 clean:

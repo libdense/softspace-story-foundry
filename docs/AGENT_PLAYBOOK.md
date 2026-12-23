@@ -24,7 +24,10 @@ This playbook defines the exact operating protocol for an Antigravity agent driv
 | :--- | :--- | :--- |
 | `story_detect_hardware` | Inspect GPU VRAM, system RAM, CPU cores, and recommended profile | `< 20 ms` |
 | `story_score_neural_judge` | Score candidate scenes on GPU using a trained 1.12M-param `RevAct-Sp(4)` `.hwm1` vault | `< 1.0 ms` |
-| `story_crystallize_bible` | Compile `bible/*.md` into tamper-authenticated `story_bible.hwm1` (`128/128` catch) | `~2 ms` |
+| `story_prose_oracle_audit` | 16-class `StoryProseOracle` (`SP-1..SP-16`: typography, em-dashes, AI slop, POV head-hop, CJK leak, banned words, `Sheaf-IPR`) returning `0..10000 bp` + per-paragraph `BrFold` directives | `< 1.0 ms` |
+| `story_ipr_plan_prehistory` | Backward `t < 0` IPR scene planner returning barred deceased characters, locked secrets, destination anchors, and recommended `SC-049` specialist mix | `< 0.5 ms` |
+| `story_ipr_collapse_scene` | Hyperfactor-IPR zero-cost branch evaluation, `RG-IPR` cross-branch paragraph splice collapse (`N5` XOR undo + `Brent` cycle guard), and Da'at promotion gate | `< 2.0 ms` |
+| `story_crystallize_bible` | Compile `bible/*.md` (`characters.md`, `world_rules.md`, `style_rules.md`) into tamper-authenticated `story_bible.hwm1` (`128/128` catch) | `~2 ms` |
 | `story_train_specialists` | Train Style Judge + orthogonal `SC-049` `.mlora.hwm1` specialist bank | `~25 ms` (offline bank) |
 | `story_check_continuity` | Run `sheaf-ipr` (`H^1 == 0`) continuity audit on a scene for a specific chapter | `< 0.5 ms` |
 | `story_score_style` | Compute author-voice probability, AI-slop hits, and `weakest_paragraph_idx` | `< 0.5 ms` |

@@ -23,6 +23,11 @@ import time
 from pathlib import Path
 from typing import Any
 
+if __package__ in (None, ""):
+    _parent = str(Path(__file__).resolve().parent.parent)
+    if _parent not in sys.path:
+        sys.path.insert(0, _parent)
+
 HWM1_STORY_MAGIC = 0x314D5748  # "HWM1"
 HWM1_BIBLE_KIND  = 0x4C424942  # "BIBL"
 HWM1_HDR_STRUCT  = struct.Struct("<IIQQ16s16s8s")  # exact 64 B
@@ -159,12 +164,16 @@ def crystallize_story_bible(bible_dir: Path, out_dir: Path, epoch: int = 1) -> d
     t0 = time.perf_counter()
     chars: list[dict[str, Any]] = []
     world: dict[str, Any] = {"hard_rules": [], "timeline": []}
+    style_rules: dict[str, Any] = {}
     extra_notes: dict[str, str] = {}
 
     for p in sorted(bible_dir.glob("*.md")):
         txt = p.read_text(encoding="utf-8")
         lname = p.name.lower()
-        if "char" in lname:
+        if "style" in lname or "typo" in lname or "prose" in lname:
+            from story_foundry.story_prose_oracle import parse_style_rules_md
+            style_rules.update(parse_style_rules_md(txt))
+        elif "char" in lname:
             chars.extend(parse_characters_md(txt))
         elif "world" in lname or "rule" in lname or "timeline" in lname:
             w = parse_world_rules_md(txt)
@@ -181,6 +190,7 @@ def crystallize_story_bible(bible_dir: Path, out_dir: Path, epoch: int = 1) -> d
         "schema": "softspace_story_bible_v1",
         "characters": chars,
         "world": world,
+        "style_rules": style_rules,
         "extra_notes": extra_notes,
         "fact_count": len(chars) + len(world["hard_rules"]) + len(world["timeline"]),
     }
