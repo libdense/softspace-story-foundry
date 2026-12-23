@@ -1,0 +1,10 @@
+softspace-story-foundry
+Copyright 2026 Aquarius Lab / Merlin Numa
+
+This product includes pure-softspace C11/CUDA/Python story-writing,
+lore-crystallization, style-training, and Antigravity harness software
+developed by Aquarius Lab (https://aquariuslab.org/).
+
+Upstream base model weights (Qwen/Qwen4-35B-A3B and deepseek-ai/DeepSeek-V4.1-Flash)
+are NOT redistributed in this repository. Users download base weights directly from
+HuggingFace under their respective upstream licenses.

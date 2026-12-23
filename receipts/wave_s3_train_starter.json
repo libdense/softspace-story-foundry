@@ -1,0 +1,58 @@
+{
+  "schema": "softspace_story_specialists_v1",
+  "judge_path": "examples/starter_novel/vault/story_style_judge.json",
+  "judge_separation_accuracy": 1.0,
+  "max_sc049_crosstalk": 1.752955860166456e-17,
+  "all_tamper_128": true,
+  "all_n5_unwind_exact": true,
+  "cartridges": [
+    {
+      "slot_id": 0,
+      "name": "author_voice_master",
+      "path": "examples/starter_novel/vault/slot_00_author_voice_master.mlora.hwm1",
+      "bytes": 4160,
+      "sc049_crosstalk_leak": 0.0,
+      "lookahead_best_lr": 0.45,
+      "tamper_catch": "128/128"
+    },
+    {
+      "slot_id": 1,
+      "name": "lore_canon_keeper",
+      "path": "examples/starter_novel/vault/slot_01_lore_canon_keeper.mlora.hwm1",
+      "bytes": 4160,
+      "sc049_crosstalk_leak": 2.3276465390548173e-18,
+      "lookahead_best_lr": 0.45,
+      "tamper_catch": "128/128"
+    },
+    {
+      "slot_id": 2,
+      "name": "char_mira_vance",
+      "path": "examples/starter_novel/vault/slot_02_char_mira_vance.mlora.hwm1",
+      "bytes": 4160,
+      "sc049_crosstalk_leak": 1.142816852435502e-17,
+      "lookahead_best_lr": 0.45,
+      "tamper_catch": "128/128"
+    },
+    {
+      "slot_id": 3,
+      "name": "char_torin_hale",
+      "path": "examples/starter_novel/vault/slot_03_char_torin_hale.mlora.hwm1",
+      "bytes": 4160,
+      "sc049_crosstalk_leak": 1.752955860166456e-17,
+      "lookahead_best_lr": 0.45,
+      "tamper_catch": "128/128"
+    },
+    {
+      "slot_id": 5,
+      "name": "char_warden_corvus",
+      "path": "examples/starter_novel/vault/slot_05_char_warden_corvus.mlora.hwm1",
+      "bytes": 4160,
+      "sc049_crosstalk_leak": 7.11846488872514e-18,
+      "lookahead_best_lr": 0.45,
+      "tamper_catch": "128/128"
+    }
+  ],
+  "qwen4_live_grpo_cmd_template": "TRAIN_N2_GRPO_BATCH 0.0004|0.2|1.0|64|<token_ids>",
+  "elapsed_ms": 14.662,
+  "ok": true
+}

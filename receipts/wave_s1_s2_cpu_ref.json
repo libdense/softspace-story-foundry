@@ -1,0 +1,1 @@
+{"status":"PASS","wave":"S1_S2_CPU","hwm1_tamper":"128/128","sheaf_valid_cocycles":0,"sheaf_nc_caught":"4/4","u58_ribbon_fn":0,"n5_memcmp_zero":1,"candidates":1572864,"clean":1478496,"repaired":47184,"quarantined":47184,"total_evals":102881136,"t_wall_ms":205.52,"hot_disk_write_bytes_delta":0,"parity_digest":"0x00c60d2ad8cb55c7"}

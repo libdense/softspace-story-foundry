@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "wave": "S4_HYBRID_LOOP",
+  "hardware_envelope": {
+    "gpu_vram_cap_gib": 6.8,
+    "deepseek_stage_vram_gib": 1.66,
+    "qwen4_stage_vram_gib": 6.36,
+    "style_judge_vram_mib_cap": 160,
+    "iouring_host_ram_gib": 2.08,
+    "swap_bytes": 0
+  },
+  "b4_selection": {
+    "ok": true,
+    "winner_branch": 0,
+    "winner_style_prob": 0.9717,
+    "winner_h1_zero": true,
+    "rejected_canon_branches": [
+      2,
+      3
+    ],
+    "contrastive_rlvr_pair": {
+      "chosen_branch": 0,
+      "rejected_branch": 3,
+      "advantage_delta": 10.0408
+    },
+    "branches": [
+      {
+        "branch_id": 0,
+        "eligible_canon": true,
+        "cocycle_count": 0,
+        "cocycles": [],
+        "style_prob": 0.9717,
+        "slop_hits": [],
+        "weak_paragraphs": [],
+        "composite_score": 10.9717
+      },
+      {
+        "branch_id": 1,
+        "eligible_canon": true,
+        "cocycle_count": 0,
+        "cocycles": [],
+        "style_prob": 0.0001,
+        "slop_hits": [
+          "tapestry",
+          "beyond a shadow of a doubt",
+          "labyrinth of secrets",
+          "beacon of hope",
+          "unspoken truths",
+          "surge of resolve",
+          "wash over her",
+          "shimmering beacon"
+        ],
+        "weak_paragraphs": [
+          0,
+          1
+        ],
+        "composite_score": 8.0001
+      },
+      {
+        "branch_id": 2,
+        "eligible_canon": false,
+        "cocycle_count": 1,
+        "cocycles": [
+          {
+            "kind": "DECEASED_CHARACTER_ACTIVE",
+            "entity": "Lord Caelen",
+            "chapter": 3,
+            "death_chapter": 1,
+            "evidence": "Lord Caelen stepped onto the wet pier and smiled at Mira."
+          }
+        ],
+        "style_prob": 0.9473,
+        "slop_hits": [],
+        "weak_paragraphs": [],
+        "composite_score": 0.9473
+      },
+      {
+        "branch_id": 3,
+        "eligible_canon": false,
+        "cocycle_count": 1,
+        "cocycles": [
+          {
+            "kind": "PREMATURE_SECRET_REVEAL",
+            "entity": "Warden Corvus",
+            "chapter": 3,
+            "unlock_chapter": 5,
+            "matched_keywords": [
+              "corvus",
+              "sabotaged",
+              "breakwater",
+              "sluice"
+            ],
+            "evidence": "Mira already knew Warden Corvus sabotaged the outer breakwater sluice gate on dawn of Day 1, and Corvus confessed the secret right beside the harbor wall."
+          }
+        ],
+        "style_prob": 0.9309,
+        "slop_hits": [],
+        "weak_paragraphs": [],
+        "composite_score": 0.9309
+      }
+    ],
+    "elapsed_ms": 0.64
+  },
+  "brfold_repair": {
+    "pre_style_prob": 0.0097,
+    "post_style_prob": 0.9717,
+    "pre_slop_hits": [
+      "tapestry",
+      "labyrinth of secrets",
+      "beacon of hope",
+      "unspoken truths",
+      "surge of resolve",
+      "wash over her",
+      "shimmering beacon"
+    ],
+    "post_slop_hits": [],
+    "n5_rewind_exact": true,
+    "dirty_ratio": 0.5
+  }
+}

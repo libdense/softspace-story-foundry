@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "vault_path": "examples/starter_novel/vault/story_bible.hwm1",
+  "json_path": "examples/starter_novel/vault/story_bible_crystallized.json",
+  "vault_bytes": 4023,
+  "character_count": 4,
+  "rule_count": 4,
+  "timeline_count": 5,
+  "hwm1_tamper_catch": "128/128",
+  "elapsed_ms": 1.405,
+  "scene_audit": {
+    "h1_zero": true,
+    "cocycle_count": 0,
+    "cocycles": [],
+    "chapter": 2,
+    "audit_us": 116.43
+  }
+}

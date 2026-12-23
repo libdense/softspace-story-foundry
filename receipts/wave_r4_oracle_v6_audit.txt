@@ -1,0 +1,13 @@
+[PASS] include/story_bible_sheaf.h purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] include/story_style_oracle.h purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] src/story_foundry_cpu_ref.c purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] cuda/story_style_judge_sm75_sm86.cu purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] lean/StoryFoundryProofs.lean purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] story_foundry/__init__.py purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] story_foundry/story_crystallizer.py purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] story_foundry/story_style_judge.py purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] story_foundry/story_train_pipeline.py purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] story_foundry/story_hybrid_orchestrator.py purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] story_foundry/setup_writer_env.py purity=1.0 rlvr=1.0 v=[] bn=[]
+[PASS] story_foundry/story_foundry_mcp.py purity=1.0 rlvr=1.0 v=[] bn=[]
+Summary: 12/12 passed (ok=True)
