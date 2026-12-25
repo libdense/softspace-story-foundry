@@ -37,6 +37,8 @@ typedef struct {
     uint32_t n_train;
     uint32_t perm_stride;
     uint32_t perm_offset;
+    uint32_t pad0;
+    uint64_t barrett_mu; /* floor((2^64 - 1) / n_train) for division-free hot Barrett mod */
     float    lr;
     float    inv_bs;
 } SrnStepCfg;
@@ -164,16 +166,26 @@ __global__ void srn_sgd_momentum_fused_kernel(float *w, float *vel, float *grad,
 
 __global__ void srn_step_cfg_kernel(SrnStepCfg *cfg, uint32_t batch_off, uint32_t batch_n,
                                     uint32_t n_train, uint32_t stride, uint32_t perm_off,
-                                    float lr, float inv_bs) {
+                                    uint64_t barrett_mu, float lr, float inv_bs) {
     if (threadIdx.x == 0u && blockIdx.x == 0u) {
         cfg->batch_off = batch_off;
         cfg->batch_n = batch_n;
         cfg->n_train = n_train;
         cfg->perm_stride = stride;
         cfg->perm_offset = perm_off;
+        cfg->pad0 = 0u;
+        cfg->barrett_mu = barrett_mu;
         cfg->lr = lr;
         cfg->inv_bs = inv_bs;
     }
+}
+
+__device__ __forceinline__ uint32_t srn_barrett_mod_u64(uint64_t u, uint32_t n, uint64_t mu) {
+    uint64_t q = __umul64hi(u, mu);
+    uint64_t r = u - q * (uint64_t)n;
+    if (r >= (uint64_t)n) r -= (uint64_t)n;
+    if (r >= (uint64_t)n) r -= (uint64_t)n;
+    return (uint32_t)r;
 }
 
 /*
@@ -205,7 +217,8 @@ __global__ void __launch_bounds__(256) srn_batch_train_kernel(
     __shared__ float s_warp[8];
 
     uint32_t pos = cfg->batch_off + b;
-    uint32_t perm_i = (uint32_t)(((uint64_t)pos * (uint64_t)cfg->perm_stride + (uint64_t)cfg->perm_offset) % (uint64_t)cfg->n_train);
+    uint64_t perm_u = (uint64_t)pos * (uint64_t)cfg->perm_stride + (uint64_t)cfg->perm_offset;
+    uint32_t perm_i = srn_barrett_mod_u64(perm_u, cfg->n_train, cfg->barrett_mu);
     const SrnSampleRecord832 *rec = &samples[train_ids[perm_i]];
     uint32_t nnz = rec->nnz;
     if (nnz > SRN_MAX_NZ_PER_DOC) nnz = SRN_MAX_NZ_PER_DOC;
@@ -741,6 +754,7 @@ static int run_train(const char *data_path, const char *vault_path, int epochs, 
     int n5_rollbacks = 0;
 
     /* 100% GPU-resident training loop: 0 B PCIe traffic inside hot epochs (Track B bijective shuffle + CUDA Graph) */
+    uint64_t barrett_mu = (~0ULL) / (uint64_t)n_train;
     for (int ep = 1; ep <= epochs; ++ep) {
         uint32_t stride = srn_pick_coprime_stride(n_train, srn_xorshift32(&rng));
         uint32_t perm_off = srn_xorshift32(&rng) % n_train;
@@ -751,7 +765,7 @@ static int run_train(const char *data_path, const char *vault_path, int epochs, 
 
         for (uint32_t off = 0u; off < n_train; off += (uint32_t)batch_size) {
             uint32_t bn = (off + (uint32_t)batch_size <= n_train) ? (uint32_t)batch_size : (n_train - off);
-            srn_step_cfg_kernel<<<1, 1, 0, stream>>>(d_cfg, off, bn, n_train, stride, perm_off, ep_lr, 1.0f / (float)bn);
+            srn_step_cfg_kernel<<<1, 1, 0, stream>>>(d_cfg, off, bn, n_train, stride, perm_off, barrett_mu, ep_lr, 1.0f / (float)bn);
             SRN_CUDA_CHK(cudaGraphLaunch(step_exec, stream));
         }
     }

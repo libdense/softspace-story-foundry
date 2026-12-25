@@ -59,8 +59,48 @@ def _normalize(a: list[float]) -> list[float]:
     return [x / n for x in a]
 
 
+def _try_glean_train_sc049(vec: list[float], anchor_basis: list[list[float]]) -> tuple[list[float], float] | None:
+    """Delegate SC-049 Q16.48 two-pass projection to compiled C11 glean-train closed world when present."""
+    if not anchor_basis or len(anchor_basis) > 16 or len(vec) == 0 or len(vec) > 64:
+        return None
+    import ctypes
+    import os
+
+    env_lib = os.environ.get("GLEAN_TRAIN_LIB", "").strip()
+    candidates = [Path(env_lib)] if env_lib else []
+    here = Path(__file__).resolve()
+    for base in (here.parents[2], here.parents[3], Path.cwd()):
+        candidates.append(base / "glean-train" / "build" / "libglean_train.so")
+    for p in candidates:
+        if p.is_file():
+            try:
+                lib = ctypes.CDLL(str(p))
+                lib.gt_abi_sc049_project_f64.argtypes = [
+                    ctypes.POINTER(ctypes.c_double),
+                    ctypes.POINTER(ctypes.c_double),
+                    ctypes.c_uint32,
+                    ctypes.c_uint32,
+                ]
+                lib.gt_abi_sc049_project_f64.restype = ctypes.c_double
+                dim = len(vec)
+                g_arr = (ctypes.c_double * dim)(*vec)
+                flat_u: list[float] = []
+                for u in anchor_basis:
+                    flat_u.extend(u[:dim])
+                u_arr = (ctypes.c_double * (len(anchor_basis) * dim))(*flat_u)
+                leak = float(lib.gt_abi_sc049_project_f64(g_arr, u_arr, len(anchor_basis), dim))
+                if leak >= 0.0:
+                    return [float(g_arr[i]) for i in range(dim)], leak
+            except OSError:
+                return None
+    return None
+
+
 def sc049_project_orthogonal(vec: list[float], anchor_basis: list[list[float]]) -> tuple[list[float], float]:
-    """Two-pass Gram-Schmidt nullspace projection (SC-049, Lean Thm s3 -> leak < 1e-12)."""
+    """Two-pass Gram-Schmidt nullspace projection (SC-049, closed glean-train Q16.48 -> leak < 1e-12)."""
+    native = _try_glean_train_sc049(vec, anchor_basis)
+    if native is not None:
+        return native
     g = list(vec)
     for _pass in range(2):
         for u in anchor_basis:
